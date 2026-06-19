@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>沖縄わりかん島 🌺 旅費せいさんノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sea:#2BB7B3;
+    --sea-dark:#1C8C89;
+    --sand:#FFF6E0;
+    --sand-deep:#FCEAC0;
+    --sun:#FFCF3F;
+    --hibiscus:#FF6F91;
+    --hibiscus-deep:#E85577;
+    --leaf:#5BC487;
+    --leaf-deep:#3FA56C;
+    --ink:#2B524F;
+    --ink-soft:#4F7775;
+    --white:#FFFFFF;
+    --shadow: 0 6px 0 rgba(43,82,79,0.12), 0 10px 20px rgba(43,82,79,0.10);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'M PLUS Rounded 1c', sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+  .bg-deco span{position:absolute;font-size:28px;opacity:.55;filter:drop-shadow(0 2px 0 rgba(255,255,255,.4));animation:float 7s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0px);}50%{transform:translateY(-14px);}}
+
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg, var(--sea) 0%, var(--sea-dark) 60%);
+    padding:38px 20px 70px;
+    text-align:center;
+    overflow:hidden;
+    z-index:1;
+  }
+  .hero h1{
+    color:var(--white);
+    font-size:28px;
+    font-weight:800;
+    margin:6px 0 4px;
+    letter-spacing:.5px;
+    text-shadow:0 3px 0 rgba(0,0,0,.08);
+  }
+  .hero p{
+    color:#EAFBF8;
+    font-size:14px;
+    margin:0;
+    font-weight:500;
+  }
+  .hero .sun{
+    position:absolute; top:14px; right:18px; font-size:38px;
+    animation:spin 14s linear infinite;
+  }
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .hero .cloud{position:absolute; font-size:26px; opacity:.85;}
+  .hero .cloud.c1{top:18px;left:14px;}
+  .hero .cloud.c2{top:46px;left:54%;font-size:20px;opacity:.7;}
+
+  .wave{display:block;width:100%;position:relative;margin-top:-40px;z-index:1;}
+
+  main{
+    max-width:560px;
+    margin:0 auto;
+    padding:0 16px 60px;
+    position:relative;
+    z-index:1;
+  }
+
+  .card{
+    background:var(--white);
+    border-radius:26px;
+    padding:20px 18px;
+    margin-top:18px;
+    box-shadow:var(--shadow);
+    border:3px solid rgba(43,82,79,0.06);
+  }
+  .card h2{
+    font-size:17px;
+    margin:0 0 14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-weight:800;
+    color:var(--ink);
+  }
+  .card h2 .badge{
+    background:var(--sun);
+    color:var(--ink);
+    font-size:11px;
+    padding:3px 9px;
+    border-radius:999px;
+    font-weight:700;
+  }
+
+  .row{display:flex; gap:8px; flex-wrap:wrap;}
+  input[type=text], input[type=number], select{
+    font-family:inherit;
+    border:2.5px solid var(--sand-deep);
+    background:#FFFCF4;
+    border-radius:16px;
+    padding:11px 14px;
+    font-size:15px;
+    color:var(--ink);
+    outline:none;
+    flex:1;
+    min-width:120px;
+    transition:border-color .15s;
+  }
+  input[type=text]:focus, input[type=number]:focus, select:focus{
+    border-color:var(--sea);
+  }
+  .btn{
+    font-family:inherit;
+    border:none;
+    cursor:pointer;
+    border-radius:16px;
+    padding:11px 18px;
+    font-size:15px;
+    font-weight:700;
+    color:var(--white);
+    background:var(--sea);
+    box-shadow:0 4px 0 var(--sea-dark);
+    transition:transform .08s;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--sea-dark);}
+  .btn.pink{background:var(--hibiscus); box-shadow:0 4px 0 var(--hibiscus-deep);}
+  .btn.ghost{background:#fff; color:var(--ink-soft); box-shadow:0 4px 0 #E4DCC4; border:2px solid #E4DCC4;}
+  .btn.small{padding:7px 12px; font-size:13px; border-radius:12px; box-shadow:0 3px 0 rgba(0,0,0,.12);}
+  .btn:disabled{opacity:.45; cursor:not-allowed;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;}
+  .chip{
+    display:flex; align-items:center; gap:6px;
+    background:var(--sand-deep);
+    border-radius:999px;
+    padding:6px 8px 6px 4px;
+    font-size:14px;
+    font-weight:700;
+  }
+  .chip .av{
+    width:26px;height:26px;border-radius:50%;
+    background:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;
+  }
+  .chip button{
+    border:none;background:transparent;color:var(--ink-soft);
+    font-size:14px; cursor:pointer; padding:0 4px; font-weight:700;
+  }
+  .empty-hint{
+    font-size:13px; color:var(--ink-soft); background:#FBF3DC;
+    border-radius:14px; padding:12px 14px; text-align:center;
+  }
+
+  .checks{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  .check-pill{
+    display:flex; align-items:center; gap:6px;
+    border:2.5px solid var(--sand-deep);
+    border-radius:999px; padding:7px 12px; font-size:13.5px; font-weight:700;
+    cursor:pointer; user-select:none; color:var(--ink-soft);
+    transition:all .12s;
+  }
+  .check-pill.active{
+    border-color:var(--leaf); background:#E9FBF1; color:var(--leaf-deep);
+  }
+  .check-pill input{display:none;}
+
+  .field-label{font-size:12.5px; color:var(--ink-soft); font-weight:700; margin:12px 0 6px; display:block;}
+
+  .exp-card{
+    border-radius:20px; background:#FFFBF0;
+    border:2.5px solid var(--sand-deep);
+    padding:13px 14px; margin-top:10px;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .exp-top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+  .exp-desc{font-weight:800; font-size:15px;}
+  .exp-amt{font-weight:800; font-size:16px; color:var(--sea-dark); white-space:nowrap;}
+  .exp-meta{font-size:12.5px; color:var(--ink-soft); display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .exp-split{font-size:12px; color:var(--ink-soft);}
+  .exp-actions{display:flex; gap:6px; margin-top:4px;}
+  .exp-actions button{
+    border:none; background:#F1EAD2; border-radius:10px; padding:5px 10px;
+    font-size:12px; font-weight:700; cursor:pointer; color:var(--ink-soft);
+  }
+  .exp-actions button.danger{background:#FFE3E9; color:var(--hibiscus-deep);}
+  .confirm-row{display:flex; gap:6px; align-items:center; font-size:12.5px; background:#FFE9EC; border-radius:12px; padding:8px 10px; margin-top:4px;}
+  .confirm-row button{border:none;border-radius:8px;padding:5px 10px;font-weight:700;font-size:12px;cursor:pointer;}
+
+  .balance-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;}
+  .bal-card{
+    border-radius:18px; padding:12px; text-align:center;
+    background:#F7FBF8; border:2.5px solid #E4F4E9;
+  }
+  .bal-card.owe{background:#FFF1F4; border-color:#FCDCE3;}
+  .bal-name{font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:5px;}
+  .bal-amt{font-size:18px; font-weight:800; margin-top:4px;}
+  .bal-amt.plus{color:var(--leaf-deep);}
+  .bal-amt.minus{color:var(--hibiscus-deep);}
+  .bal-tag{font-size:11px; color:var(--ink-soft); margin-top:1px;}
+
+  .settle-list{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
+  .settle-card{
+    display:flex; align-items:center; gap:10px;
+    background:linear-gradient(100deg,#FFF7E3,#FFEFEF);
+    border:2.5px solid #FFE3B0;
+    border-radius:18px; padding:12px 14px;
+  }
+  .settle-card .who{font-weight:800; font-size:14px; display:flex; align-items:center; gap:6px;}
+  .settle-card .arrow{font-size:18px; color:var(--sun);}
+  .settle-card .amt{margin-left:auto; font-weight:800; color:var(--hibiscus-deep); font-size:15px; white-space:nowrap;}
+
+  .summary-line{display:flex; justify-content:space-between; font-size:13.5px; color:var(--ink-soft); padding:4px 2px;}
+  .summary-line b{color:var(--ink); font-size:14.5px;}
+
+  .toast{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:#fff; padding:10px 20px; border-radius:999px;
+    font-size:13.5px; font-weight:700; opacity:0; transition:all .25s; z-index:50; pointer-events:none;
+    box-shadow:0 6px 20px rgba(0,0,0,.2);
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  footer{text-align:center; font-size:12px; color:var(--ink-soft); padding:10px 20px 30px;}
+  footer button{background:none;border:none;color:var(--hibiscus-deep);font-weight:700;font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit;}
+
+  .sync-note{
+    display:flex; align-items:center; gap:6px; font-size:12px; color:#EAFBF8;
+    justify-content:center; margin-top:8px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#7CFFCB; box-shadow:0 0 0 0 rgba(124,255,203,.6); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,255,203,.6);}70%{box-shadow:0 0 0 8px rgba(124,255,203,0);}100%{box-shadow:0 0 0 0 rgba(124,255,203,0);}}
+</style>
+</head>
+<body>
+
+<div class="bg-deco" id="bgDeco"></div>
+
+<div class="hero">
+  <div class="cloud c1">☁️</div>
+  <div class="cloud c2">☁️</div>
+  <div class="sun">☀️</div>
+  <div style="font-size:34px;">🌺🐬🌴</div>
+  <h1>沖縄わりかん島</h1>
+  <p>みんなの旅費をまとめて、ちゃちゃっと精算しよう</p>
+  <div class="sync-note"><span class="dot"></span> このページを開いている全員と自動で同期されます</div>
+</div>
+<svg class="wave" viewBox="0 0 500 40" preserveAspectRatio="none" style="height:46px;">
+  <path d="M0,20 C 80,45 160,0 250,18 C 340,36 420,5 500,22 L500,0 L0,0 Z" fill="#1C8C89"></path>
+  <path d="M0,28 C 90,48 170,10 260,26 C 350,42 430,12 500,28 L500,40 L0,40 Z" fill="#FFF6E0"></path>
+</svg>
+
+<main>
+
+  <!-- メンバー -->
+  <section class="card">
+    <h2>🦀 メンバー <span class="badge" id="memberCount">0人</span></h2>
+    <div class="row">
+      <input type="text" id="memberInput" placeholder="名前を入力（例：とくよし）" maxlength="14">
+      <button class="btn" id="addMemberBtn">追加</button>
+    </div>
+    <div class="chips" id="memberChips" style="margin-top:12px;"></div>
+  </section>
+
+  <!-- 支出を追加 -->
+  <section class="card">
+    <h2 id="expFormTitle">🍍 支出を追加</h2>
+    <div class="row">
+      <input type="text" id="descInput" placeholder="内容（例：国際通りで夜ごはん）" maxlength="40">
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <input type="number" id="amountInput" placeholder="金額（円）" min="0" inputmode="numeric">
+      <select id="payerSelect"></select>
+    </div>
+    <span class="field-label">🌺 だれの分？（タップで選択）</span>
+    <div class="checks" id="splitChecks"></div>
+    <div class="row" style="margin-top:14px;">
+      <button class="btn" id="submitExpBtn">この支出を追加</button>
+      <button class="btn ghost" id="cancelEditBtn" style="display:none;">編集をやめる</button>
+    </div>
+  </section>
+
+  <!-- 支出一覧 -->
+  <section class="card">
+    <h2>🐠 支出一覧 <span class="badge" id="expCount">0件</span></h2>
+    <div id="expenseList"></div>
+    <div class="empty-hint" id="expEmptyHint" style="margin-top:10px; display:none;">まだ支出がありません。最初の思い出（とその出費）を記録しよう🌴</div>
+  </section>
+
+  <!-- 精算結果 -->
+  <section class="card">
+    <h2>🐢 精算結果</h2>
+    <div class="summary-line"><span>旅費の合計</span><b id="totalAmt">¥0</b></div>
+    <div class="summary-line"><span>1人あたり平均</span><b id="avgAmt">¥0</b></div>
+    <div class="balance-grid" id="balanceGrid"></div>
+    <div id="settleWrap">
+      <div class="empty-hint" id="settleEmptyHint" style="margin-top:12px;">支出が登録されると、誰が誰にいくら払えばいいか自動で計算されます🐚</div>
+      <div class="settle-list" id="settleList"></div>
+    </div>
+    <div class="row" style="margin-top:16px;">
+      <button class="btn pink" id="copyBtn">📋 結果をコピーしてLINEに貼る</button>
+    </div>
+  </section>
+
+  <footer>
+    🏝️ データはこのページを開いた全員で共有されます ・ <button id="resetBtn">全データをリセット</button>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'okinawa-warikan-data';
+  const AVATARS = ['🐬','🐢','🐠','🦀','🦩','🐡','🌺','🍍','🦎','🐚','🐳','🦐','🥥','🐙'];
+  function avatarFor(name){
+    let h = 0;
+    for (let i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i)) >>> 0;
+    return AVATARS[h % AVATARS.length];
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function yen(n){
+    return '¥' + Math.round(n).toLocaleString('ja-JP');
+  }
+  function fmtDate(iso){
+    try{
+      const d = new Date(iso);
+      return d.toLocaleDateString('ja-JP', {month:'numeric', day:'numeric'}) + ' ' + d.toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'});
+    }catch(e){ return ''; }
+  }
+
+  let state = { members: [], expenses: [] };
+  let editingId = null;
+  let lastSavedJSON = '';
+  let pendingDelete = null;
+
+  function defaultState(){ return { members: [], expenses: [] }; }
+
+  async function loadState(){
+    try{
+      const res = await window.storage.get(STORAGE_KEY, true);
+      const parsed = JSON.parse(res.value);
+      return { members: parsed.members || [], expenses: parsed.expenses || [] };
+    }catch(e){
+      const fresh = defaultState();
+      try{ await window.storage.set(STORAGE_KEY, JSON.stringify(fresh), true); }catch(e2){}
+      return fresh;
+    }
+  }
+
+  async function saveState(){
+    const json = JSON.stringify(state);
+    lastSavedJSON = json;
+    try{
+      const result = await window.storage.set(STORAGE_KEY, json, true);
+      if(!result) showToast('⚠️ 保存に失敗しました。もう一度試してね');
+    }catch(e){
+      showToast('⚠️ 保存に失敗しました。通信を確認してね');
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+  }
+
+  // ---------- rendering ----------
+  function renderMembers(){
+    const chipsEl = document.getElementById('memberChips');
+    document.getElementById('memberCount').textContent = state.members.length + '人';
+    if(state.members.length === 0){
+      chipsEl.innerHTML = '<div class="empty-hint">まずは旅行のメンバーを登録しよう🌴</div>';
+    } else {
+      chipsEl.innerHTML = state.members.map(name => `
+        <div class="chip">
+          <span class="av">${avatarFor(name)}</span>
+          <span>${esc(name)}</span>
+          <button data-remove-member="${esc(name)}" title="削除">×</button>
+        </div>
+      `).join('');
+    }
+
+    // payer select – preserve selection if still valid
+    const payerSel = document.getElementById('payerSelect');
+    const prevPayer = payerSel.value;
+    payerSel.innerHTML = state.members.length
+      ? state.members.map(n => `<option value="${esc(n)}">${avatarFor(n)} ${esc(n)}</option>`).join('')
+      : '<option value="">メンバーを追加してね</option>';
+    if(state.members.includes(prevPayer)) payerSel.value = prevPayer;
+
+    // split checkboxes – preserve checked state
+    const checksEl = document.getElementById('splitChecks');
+    const prevChecked = new Set(
+      [...checksEl.querySelectorAll('input[type=checkbox]')].filter(i=>i.checked).map(i=>i.value)
+    );
+    const firstRender = checksEl.dataset.rendered !== '1';
+    checksEl.innerHTML = state.members.map(name => {
+      const checked = firstRender ? true : prevChecked.has(name);
+      return `
+        <label class="check-pill ${checked ? 'active':''}" data-pill>
+          <input type="checkbox" value="${esc(name)}" ${checked ? 'checked':''}>
+          ${avatarFor(name)} ${esc(name)}
+        </label>
+      `;
+    }).join('') || '<span style="font-size:13px;color:var(--ink-soft);">メンバーを追加すると選べます</span>';
+    checksEl.dataset.rendered = '1';
+  }
+
+  function renderExpenses(){
+    const list = document.getElementById('expenseList');
+    const hint = document.getElementById('expEmptyHint');
+    document.getElementById('expCount').textContent = state.expenses.length + '件';
+    if(state.expenses.length === 0){
+      list.innerHTML = '';
+      hint.style.display = 'block';
+      return;
+    }
+    hint.style.display = 'none';
+    const sorted = [...state.expenses].sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+    list.innerHTML = sorted.map(exp => {
+      const splitNames = exp.splitWith.map(n => avatarFor(n)).join(' ');
+      const confirmHtml = pendingDelete === exp.id ? `
+        <div class="confirm-row">
+          本当に削除する？
+          <button style="background:#FF6F91;color:#fff;" data-confirm-del="${exp.id}">削除する</button>
+          <button style="background:#fff;color:var(--ink-soft);" data-cancel-del="${exp.id}">やめる</button>
+        </div>` : '';
+      return `
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-desc">${esc(exp.desc)}</div>
+            <div class="exp-amt">${yen(exp.amount)}</div>
+          </div>
+          <div class="exp-meta">${avatarFor(exp.payer)} <b>${esc(exp.payer)}</b> が支払い ・ ${fmtDate(exp.date)}</div>
+          <div class="exp-split">わりかん対象：${splitNames} (${exp.splitWith.length}人)</div>
+          <div class="exp-actions">
+            <button data-edit="${exp.id}">✏️ 編集</button>
+            <button class="danger" data-del="${exp.id}">🗑 削除</button>
+          </div>
+          ${confirmHtml}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function computeBalances(){
+    const balance = {};
+    const ensure = n => { if(!(n in balance)) balance[n] = 0; };
+    state.members.forEach(ensure);
+    state.expenses.forEach(exp => {
+      ensure(exp.payer);
+      balance[exp.payer] += exp.amount;
+      const n = exp.splitWith.length;
+      if(n === 0) return;
+      const base = Math.floor(exp.amount / n);
+      const remainder = exp.amount - base * n;
+      exp.splitWith.forEach((name, idx) => {
+        ensure(name);
+        const share = base + (idx < remainder ? 1 : 0);
+        balance[name] -= share;
+      });
+    });
+    return balance;
+  }
+
+  function settleDebts(balance){
+    const creditors = Object.entries(balance).filter(([,v]) => v > 0.5)
+      .map(([name, v]) => ({name, amt: v})).sort((a,b)=> b.amt - a.amt);
+    const debtors = Object.entries(balance).filter(([,v]) => v < -0.5)
+      .map(([name, v]) => ({name, amt: -v})).sort((a,b)=> b.amt - a.amt);
+    const txns = [];
+    let i = 0, j = 0;
+    while(i < debtors.length && j < creditors.length){
+      const pay = Math.min(debtors[i].amt, creditors[j].amt);
+      if(pay > 0.5) txns.push({from: debtors[i].name, to: creditors[j].name, amount: Math.round(pay)});
+      debtors[i].amt -= pay;
+      creditors[j].amt -= pay;
+      if(debtors[i].amt < 1) i++;
+      if(creditors[j].amt < 1) j++;
+    }
+    return txns;
+  }
+
+  function renderSettlement(){
+    const total = state.expenses.reduce((s,e)=> s + e.amount, 0);
+    document.getElementById('totalAmt').textContent = yen(total);
+    const balance = computeBalances();
+    const names = Object.keys(balance);
+    document.getElementById('avgAmt').textContent = names.length ? yen(total / names.length) : '¥0';
+
+    const grid = document.getElementById('balanceGrid');
+    if(names.length === 0){
+      grid.innerHTML = '';
+    } else {
+      grid.innerHTML = names.map(name => {
+        const v = balance[name];
+        const owe = v < -0.5;
+        return `
+          <div class="bal-card ${owe ? 'owe':''}">
+            <div class="bal-name">${avatarFor(name)} ${esc(name)}</div>
+            <div class="bal-amt ${owe ? 'minus':'plus'}">${owe ? '−' : '+'}${yen(Math.abs(v))}</div>
+            <div class="bal-tag">${owe ? '払う側' : v > 0.5 ? 'もらう側' : 'ぴったり'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const txns = settleDebts(balance);
+    document.getElementById('settleEmptyHint').style.display = txns.length ? 'none' : 'block';
+    document.getElementById('settleList').innerHTML = txns.map(t => `
+      <div class="settle-card">
+        <div class="who">${avatarFor(t.from)} ${esc(t.from)}</div>
+        <div class="arrow">→</div>
+        <div class="who">${avatarFor(t.to)} ${esc(t.to)}</div>
+        <div class="amt">${yen(t.amount)}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderAll(){
+    renderMembers();
+    renderExpenses();
+    renderSettlement();
+  }
+
+  // ---------- actions ----------
+  async function addMember(){
+    const input = document.getElementById('memberInput');
+    const name = input.value.trim();
+    if(!name) return;
+    if(state.members.includes(name)){ showToast('もう登録されているよ🐚'); return; }
+    state.members.push(name);
+    input.value = '';
+    renderAll();
+    await saveState();
+    showToast(`${name} さんを追加したよ🌺`);
+  }
+
+  async function removeMember(name){
+    state.members = state.members.filter(n => n !== name);
+    renderAll();
+    await saveState();
+  }
+
+  function resetExpenseForm(){
+    editingId = null;
+    document.getElementById('descInput').value = '';
+    document.getElementById('amountInput').value = '';
+    document.getElementById('submitExpBtn').textContent = 'この支出を追加';
+    document.getElementById('expFormTitle').innerHTML = '🍍 支出を追加';
+    document.getElementById('cancelEditBtn').style.display = 'none';
+  }
+
+  async function submitExpense(){
+    const desc = document.getElementById('descInput').value.trim() || '支出';
+    const amount = parseInt(document.getElementById('amountInput').value, 10);
+    const payer = document.getElementById('payerSelect').value;
+    const splitWith = [...document.querySelectorAll('#splitChecks input:checked')].map(i => i.value);
+
+    if(state.members.length === 0){ showToast('先にメンバーを登録してね🦀'); return; }
+    if(!payer){ showToast('支払った人を選んでね'); return; }
+    if(!amount || amount <= 0){ showToast('金額を入力してね💴'); return; }
+    if(splitWith.length === 0){ showToast('わりかん対象を1人以上選んでね'); return; }
+
+    if(editingId){
+      const exp = state.expenses.find(e => e.id === editingId);
+      if(exp){ exp.desc = desc; exp.amount = amount; exp.payer = payer; exp.splitWith = splitWith; }
+      showToast('支出を更新したよ✏️');
+    } else {
+      state.expenses.push({ id: 'e' + Date.now() + Math.random().toString(16).slice(2), desc, amount, payer, splitWith, date: new Date().toISOString() });
+      showToast('支出を追加したよ🌴');
+    }
+    resetExpenseForm();
+    renderAll();
+    await saveState();
+  }
+
+  function startEdit(id){
+    const exp = state.expenses.find(e => e.id === id);
+    if(!exp) return;
+    editingId = id;
+    document.getElementById('descInput').value = exp.desc;
+    document.getElementById('amountInput').value = exp.amount;
+    document.getElementById('payerSelect').value = exp.payer;
+    document.querySelectorAll('#splitChecks input').forEach(inp => {
+      inp.checked = exp.splitWith.includes(inp.value);
+      inp.closest('.check-pill').classList.toggle('active', inp.checked);
+    });
+    document.getElementById('submitExpBtn').textContent = 'この内容で更新する';
+    document.getElementById('expFormTitle').innerHTML = '✏️ 支出を編集中';
+    document.getElementById('cancelEditBtn').style.display = 'inline-block';
+    document.getElementById('descInput').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  async function deleteExpense(id){
+    state.expenses = state.expenses.filter(e => e.id !== id);
+    if(editingId === id) resetExpenseForm();
+    pendingDelete = null;
+    renderAll();
+    await saveState();
+    showToast('削除したよ🗑');
+  }
+
+  function buildShareText(){
+    const balance = computeBalances();
+    const txns = settleDebts(balance);
+    const total = state.expenses.reduce((s,e)=> s + e.amount, 0);
+    let text = `🌺沖縄旅行 わりかん結果🌺\n旅費合計：${yen(total)}\n\n`;
+    if(txns.length === 0){
+      text += 'みんなぴったり！精算なし🎉';
+    } else {
+      txns.forEach(t => { text += `${t.from} → ${t.to} ：${yen(t.amount)}\n`; });
+    }
+    return text;
+  }
+
+  async function copyResult(){
+    const text = buildShareText();
+    try{
+      await navigator.clipboard.writeText(text);
+      showToast('結果をコピーしたよ📋 LINEに貼ってね');
+    }catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('結果をコピーしたよ📋'); }
+      catch(e2){ showToast('コピーできなかった…手動で選んでね'); }
+      ta.remove();
+    }
+  }
+
+  let resetArmed = false;
+  async function handleReset(){
+    if(!resetArmed){
+      resetArmed = true;
+      showToast('もう一度押すと全部消えるよ⚠️');
+      setTimeout(()=> resetArmed = false, 3000);
+      return;
+    }
+    state = defaultState();
+    resetArmed = false;
+    resetExpenseForm();
+    renderAll();
+    await saveState();
+    showToast('リセットしたよ🌊');
+  }
+
+  // ---------- events ----------
+  document.getElementById('addMemberBtn').addEventListener('click', addMember);
+  document.getElementById('memberInput').addEventListener('keydown', e => { if(e.key === 'Enter') addMember(); });
+  document.getElementById('memberChips').addEventListener('click', e => {
+    const btn = e.target.closest('[data-remove-member]');
+    if(btn) removeMember(btn.dataset.removeMember);
+  });
+  document.getElementById('submitExpBtn').addEventListener('click', submitExpense);
+  document.getElementById('cancelEditBtn').addEventListener('click', resetExpenseForm);
+  document.getElementById('splitChecks').addEventListener('click', e => {
+    const pill = e.target.closest('.check-pill');
+    if(!pill) return;
+    const input = pill.querySelector('input');
+    setTimeout(()=> pill.classList.toggle('active', input.checked), 0);
+  });
+  document.getElementById('expenseList').addEventListener('click', e => {
+    const editBtn = e.target.closest('[data-edit]');
+    const delBtn = e.target.closest('[data-del]');
+    const confirmBtn = e.target.closest('[data-confirm-del]');
+    const cancelBtn = e.target.closest('[data-cancel-del]');
+    if(editBtn) startEdit(editBtn.dataset.edit);
+    if(delBtn){ pendingDelete = delBtn.dataset.del; renderExpenses(); }
+    if(confirmBtn) deleteExpense(confirmBtn.dataset.confirmDel);
+    if(cancelBtn){ pendingDelete = null; renderExpenses(); }
+  });
+  document.getElementById('copyBtn').addEventListener('click', copyResult);
+  document.getElementById('resetBtn').addEventListener('click', handleReset);
+
+  // floating bg decorations
+  (function initDeco(){
+    const deco = document.getElementById('bgDeco');
+    const items = ['🌴','🐚','🌺','☁️'];
+    const positions = [['6%','8%'],['88%','14%'],['10%','78%'],['90%','70%']];
+    positions.forEach((p, idx) => {
+      const s = document.createElement('span');
+      s.textContent = items[idx % items.length];
+      s.style.left = p[0]; s.style.top = p[1];
+      s.style.animationDelay = (idx * 1.3) + 's';
+      deco.appendChild(s);
+    });
+  })();
+
+  // ---------- sync loop ----------
+  async function pollUpdates(){
+    try{
+      const res = await window.storage.get(STORAGE_KEY, true);
+      if(res.value !== lastSavedJSON){
+        const parsed = JSON.parse(res.value);
+        state = { members: parsed.members || [], expenses: parsed.expenses || [] };
+        lastSavedJSON = res.value;
+        renderAll();
+      }
+    }catch(e){ /* key missing or transient error – ignore */ }
+  }
+
+  async function init(){
+    state = await loadState();
+    lastSavedJSON = JSON.stringify(state);
+    renderAll();
+    setInterval(pollUpdates, 5000);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
